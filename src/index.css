@@ -1,0 +1,261 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ashvas - Calm Mental Wellness Design System */
+
+@layer base {
+  :root {
+    /* Base colors for calm, minimal design */
+    --background: 210 20% 98%;
+    --foreground: 215 25% 15%;
+
+    /* Card system with subtle elevation */
+    --card: 210 30% 99%;
+    --card-foreground: 215 25% 15%;
+
+    /* Popover and overlays */
+    --popover: 210 30% 99%;
+    --popover-foreground: 215 25% 15%;
+
+    /* Primary - Calming blue gradient base */
+    --primary: 220 60% 65%;
+    --primary-foreground: 210 20% 98%;
+    --primary-glow: 220 80% 75%;
+
+    /* Secondary - Soft wellness green */
+    --secondary: 150 40% 85%;
+    --secondary-foreground: 150 60% 25%;
+
+    /* Muted tones for subtle elements */
+    --muted: 210 20% 94%;
+    --muted-foreground: 215 15% 55%;
+
+    /* Accent - Warm wellness orange */
+    --accent: 25 85% 75%;
+    --accent-foreground: 25 60% 25%;
+
+    /* Alert/SOS - Gentle but noticeable coral */
+    --destructive: 350 70% 65%;
+    --destructive-foreground: 210 20% 98%;
+
+    /* Borders and inputs with subtle calm */
+    --border: 210 25% 88%;
+    --input: 210 25% 92%;
+    --ring: 220 60% 65%;
+
+    /* Wellness-specific colors */
+    --wellness-heart: 0 70% 70%;
+    --wellness-breath: 200 60% 70%;
+    --wellness-calm: 260 50% 75%;
+    --wellness-energy: 120 50% 65%;
+
+    /* Gradients for calm, breathing effects */
+    --gradient-primary: linear-gradient(135deg, hsl(220 60% 65%), hsl(220 80% 75%));
+    --gradient-wellness: linear-gradient(120deg, hsl(150 40% 85%), hsl(200 50% 80%));
+    --gradient-calm: linear-gradient(180deg, hsl(260 30% 85%), hsl(220 40% 90%));
+    --gradient-breath: radial-gradient(circle, hsl(200 60% 70% / 0.3), transparent);
+
+    /* Shadows for gentle elevation */
+    --shadow-gentle: 0 2px 20px hsl(220 30% 60% / 0.08);
+    --shadow-calm: 0 8px 40px hsl(220 40% 50% / 0.12);
+    --shadow-glow: 0 0 30px hsl(220 60% 65% / 0.2);
+
+    /* Animation curves for calm, breathing motion */
+    --ease-breath: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-calm: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 210 20% 98%;
+    --sidebar-foreground: 215 25% 15%;
+    --sidebar-primary: 220 60% 65%;
+    --sidebar-primary-foreground: 210 20% 98%;
+    --sidebar-accent: 210 25% 88%;
+    --sidebar-accent-foreground: 215 25% 15%;
+    --sidebar-border: 210 25% 88%;
+    --sidebar-ring: 220 60% 65%;
+  }
+
+  .dark {
+    --background: 215 25% 8%;
+    --foreground: 210 20% 95%;
+
+    --card: 215 25% 10%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 215 25% 10%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 220 70% 70%;
+    --primary-foreground: 215 25% 8%;
+    --primary-glow: 220 85% 80%;
+
+    --secondary: 150 30% 20%;
+    --secondary-foreground: 150 40% 85%;
+
+    --muted: 215 20% 15%;
+    --muted-foreground: 215 15% 65%;
+
+    --accent: 25 75% 65%;
+    --accent-foreground: 25 60% 15%;
+
+    --destructive: 350 75% 70%;
+    --destructive-foreground: 210 20% 95%;
+
+    --border: 215 20% 20%;
+    --input: 215 20% 18%;
+    --ring: 220 70% 70%;
+
+    --wellness-heart: 0 75% 75%;
+    --wellness-breath: 200 65% 75%;
+    --wellness-calm: 260 55% 80%;
+    --wellness-energy: 120 55% 70%;
+
+    --sidebar-background: 215 25% 8%;
+    --sidebar-foreground: 210 20% 95%;
+    --sidebar-primary: 220 70% 70%;
+    --sidebar-primary-foreground: 215 25% 8%;
+    --sidebar-accent: 215 20% 15%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 215 20% 20%;
+    --sidebar-ring: 220 70% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  /* Wellness-specific component styles */
+  .wellness-card {
+    @apply bg-card border border-border/50 rounded-2xl p-6 shadow-[var(--shadow-gentle)] transition-all duration-300;
+  }
+
+  .wellness-card:hover {
+    @apply shadow-[var(--shadow-calm)] scale-[1.02];
+  }
+
+  .vitals-circle {
+    @apply relative w-24 h-24 rounded-full flex items-center justify-center;
+  }
+
+  .calm-pulse {
+    @apply absolute inset-0 rounded-full opacity-30 animate-[calm-pulse_3s_ease-in-out_infinite];
+  }
+
+  .breathing-animation {
+    @apply animate-[breathe_4s_ease-in-out_infinite];
+  }
+
+  .chat-bubble-user {
+    @apply bg-primary text-primary-foreground rounded-2xl rounded-br-md px-4 py-3 max-w-[80%] ml-auto;
+  }
+
+  .chat-bubble-ai {
+    @apply bg-secondary text-secondary-foreground rounded-2xl rounded-bl-md px-4 py-3 max-w-[80%] mr-auto;
+  }
+
+  .sos-gradient {
+    background: linear-gradient(135deg, hsl(var(--destructive)), hsl(350 85% 75%));
+  }
+
+  .wellness-gradient {
+    background: var(--gradient-wellness);
+  }
+
+  .calm-gradient {
+    background: var(--gradient-calm);
+  }
+}
+
+@layer utilities {
+  /* Custom animations for wellness app */
+  @keyframes calm-pulse {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 0.3;
+    }
+    50% {
+      transform: scale(1.1);
+      opacity: 0.1;
+    }
+  }
+
+  @keyframes breathe {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes gentle-bounce {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+
+  @keyframes fade-in-up {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-gentle-bounce {
+    animation: gentle-bounce 2s ease-in-out infinite;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out forwards;
+  }
+
+  .text-wellness-heart {
+    color: hsl(var(--wellness-heart));
+  }
+
+  .text-wellness-breath {
+    color: hsl(var(--wellness-breath));
+  }
+
+  .text-wellness-calm {
+    color: hsl(var(--wellness-calm));
+  }
+
+  .text-wellness-energy {
+    color: hsl(var(--wellness-energy));
+  }
+
+  .bg-wellness-heart {
+    background-color: hsl(var(--wellness-heart));
+  }
+
+  .bg-wellness-breath {
+    background-color: hsl(var(--wellness-breath));
+  }
+
+  .bg-wellness-calm {
+    background-color: hsl(var(--wellness-calm));
+  }
+
+  .bg-wellness-energy {
+    background-color: hsl(var(--wellness-energy));
+  }
+}
